@@ -1,7 +1,15 @@
+import { ReactNode } from 'react';
 import { StyleProp, Text, TextStyle } from 'react-native';
 
-export function BetterText({ value, style = {} }: { value: string, style?: StyleProp<TextStyle>; }) {
+interface BetterTextProps {
+  children: ReactNode,
+  style?: StyleProp<TextStyle>,
+};
+
+export function BetterText({ children, style = {} }: BetterTextProps) {
   return (
-    <Text style={[{ fontFamily: 'Roboto-Regular' }, style]}>{value}</Text>
+    <Text style={[{ fontFamily: 'Roboto' }, style]}>
+      {children}
+    </Text>
   );
 }

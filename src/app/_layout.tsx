@@ -7,12 +7,8 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    'Roboto-Regular': require('../../assets/fonts/Roboto-Regular.ttf'),
-    'Roboto-Italic': require('../../assets/fonts/Roboto-Italic.ttf'),
-    'Roboto-Bold': require('../../assets/fonts/Roboto-Bold.ttf'),
-    'Roboto-BoldItalic': require('../../assets/fonts/Roboto-BoldItalic.ttf'),
-    'Roboto-Light': require('../../assets/fonts/Roboto-Light.ttf'),
-    'Roboto-LightItalic': require('../../assets/fonts/Roboto-LightItalic.ttf'),
+    'Roboto': require('../../assets/fonts/Roboto-Variable.ttf'),
+    'Roboto-Italic': require('../../assets/fonts/Roboto-Variable-Italic.ttf'),
   });
 
   useEffect(() => {
@@ -28,6 +24,10 @@ export default function RootLayout() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{headerShown: false}}/>
+      <Stack.Screen name="patient/home" options={{headerShown: false}}/>
+      <Stack.Screen name="patient/calendar" options={{headerShown: false}}/>
+      <Stack.Screen name="patient/profiles" options={{headerShown: false}}/>
+      <Stack.Screen name="patient/settings" options={{headerShown: false}}/>
     </Stack>
   );
 }

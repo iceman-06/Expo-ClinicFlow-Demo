@@ -17,19 +17,38 @@ interface SingleSelectButtonOption {
   onSelect?: (...args: any[]) => unknown,
 };
 
-export function BetterButton({ title, style = {}, onPress }: { title: string, style?: BetterButtonStyles, onPress?: (...args: any[]) => unknown; }) {
+interface BetterButtonProps {
+  title: string,
+  style?: BetterButtonStyles,
+  onPress?: (...args: any[]) => unknown,
+};
+
+export function BetterButton({ title, style = {}, onPress }: BetterButtonProps) {
   const [isHovering, setHovering] = useState(false);
   const [isFocused, setFocus] = useState(false);
 
   return (
-    <Pressable style={[styles.button, style.button]} onPress={onPress} onHoverIn={() => { setHovering(true); }} onHoverOut={() => { setHovering(false); }} onPressIn={() => { setFocus(true); }} onPressOut={() => { setFocus(false); }}>
+    <Pressable style={[styles.button, style.button]}
+      onPress={onPress}
+      onHoverIn={() => { setHovering(true); }}
+      onHoverOut={() => { setHovering(false); }}
+      onPressIn={() => { setFocus(true); }}
+      onPressOut={() => { setFocus(false); }}>
       {isHovering ? (<View style={{ ...StyleSheet.absoluteFill, backgroundColor: "#000", opacity: isFocused ? 0.05 : 0.03 }}></View>) : undefined}
-      <BetterText value={title} style={[styles.text, style.text]} />
+      <BetterText style={[styles.text, style.text]}>
+        {title}
+      </BetterText>
     </Pressable>
   );
 }
 
-export function SingleSelectButtonGroup({ options, style = {}, isVertical = false }: { options: SingleSelectButtonOption[], style?: BetterButtonStyles, isVertical?: boolean; }) {
+interface SingleSelectButtonGroupProps {
+  options: SingleSelectButtonOption[],
+  style?: BetterButtonStyles,
+  isVertical?: boolean,
+};
+
+export function SingleSelectButtonGroup({ options, style = {}, isVertical = false }: SingleSelectButtonGroupProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const handlePress = (index: number) => {
@@ -42,14 +61,18 @@ export function SingleSelectButtonGroup({ options, style = {}, isVertical = fals
   return (
     <View style={{ flexDirection: isVertical ? 'column' : 'row' }}>
       {options.map((option, index) => (
-        <BetterButton key={index} title={option.title} onPress={() => handlePress(index)} style={{
-          button: [style.button, {
-            backgroundColor: index === activeIndex ? option.activeBG : option.inactiveBG,
-          }],
-          text: [style.text, {
-            color: index === activeIndex ? option.activeFG : option.inactiveFG
-          }]
-        }} />
+        <BetterButton
+          key={index}
+          title={option.title}
+          onPress={() => handlePress(index)}
+          style={{
+            button: [style.button, {
+              backgroundColor: index === activeIndex ? option.activeBG : option.inactiveBG,
+            }],
+            text: [style.text, {
+              color: index === activeIndex ? option.activeFG : option.inactiveFG
+            }]
+          }} />
       ))}
     </View>
   );
@@ -64,6 +87,6 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    fontFamily: 'Roboto-Bold',
+    fontWeight: 'bold',
   },
 });
