@@ -8,7 +8,7 @@ import { getMonthLength } from '@/utils/date';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function LoginScreen() {
@@ -94,57 +94,61 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={{ alignItems: 'center' }}>
-      <View style={{ minWidth: '75%' }}>
+      <View style={{maxWidth: 512, width: '75%'}}>
         <BetterText style={styles.title}>
           {isSignup ? 'Signup' : 'Login'}
         </BetterText>
-        <SingleSelectButtonGroup style={{ button: { width: '50%' }, text: { fontSize: 16 } }} options={[
-          {
-            title: 'Patient',
-            activeBG: accountData.theme.Primary,
-            activeFG: accountData.theme.White,
-            inactiveBG: accountData.theme.Secondary,
-            inactiveFG: accountData.theme.Black,
-            onSelect: () => { setIsStaff(false); },
-          },
-          {
-            title: 'Staff',
-            activeBG: accountData.theme.Primary,
-            activeFG: accountData.theme.White,
-            inactiveBG: accountData.theme.Secondary,
-            inactiveFG: accountData.theme.Black,
-            onSelect: () => { setIsStaff(true); },
-          },
-        ]} />
-        {isSignup ? (
-          <View>
-            <InputBox label='Name:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='John Smith' onChangeText={setForm('name')} val={form.name} autoCapitalize='words' />
-            {isStaff ? undefined : (
+        <KeyboardAvoidingView>
+          <ScrollView>
+            <SingleSelectButtonGroup style={{ button: { width: '50%' }, text: { fontSize: 16 } }} options={[
+              {
+                title: 'Patient',
+                activeBG: accountData.theme.Primary,
+                activeFG: accountData.theme.White,
+                inactiveBG: accountData.theme.Secondary,
+                inactiveFG: accountData.theme.Black,
+                onSelect: () => { setIsStaff(false); },
+              },
+              {
+                title: 'Staff',
+                activeBG: accountData.theme.Primary,
+                activeFG: accountData.theme.White,
+                inactiveBG: accountData.theme.Secondary,
+                inactiveFG: accountData.theme.Black,
+                onSelect: () => { setIsStaff(true); },
+              },
+            ]} />
+            {isSignup ? (
               <View>
-                <InputBox label='DOB:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='21-9-1992' onChangeText={setForm('dob')} val={form.dob} />
-                <InputBox label='Address:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='K1P-1J1' onChangeText={setForm('addr')} val={form.addr} />
+                <InputBox label='Name:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='John Smith' onChangeText={setForm('name')} val={form.name} autoCapitalize='words' />
+                {isStaff ? undefined : (
+                  <View>
+                    <InputBox label='DOB:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='21-9-1992' onChangeText={setForm('dob')} val={form.dob} />
+                    <InputBox label='Address:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='K1P-1J1' onChangeText={setForm('addr')} val={form.addr} />
+                  </View>
+                )}
+                <InputBox label='Phone:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='519-678-1234' onChangeText={setForm('phone')} val={form.phone} keyboardType='phone-pad' />
               </View>
-            )}
-            <InputBox label='Phone:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} placeholder='519-678-1234' onChangeText={setForm('phone')} val={form.phone} keyboardType='phone-pad' />
-          </View>
-        ) : undefined}
-        <InputBox label='Email:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} onChangeText={setForm('email')} keyboardType='email-address' autoCapitalize='none' />
-        <View style={{ flexDirection: 'row' }}>
-          <InputBox label='Password:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} secure={isPasswordSecure} onChangeText={setForm('password')} autoCapitalize='none' />
-          <Pressable style={{ alignSelf: 'center' }} onPress={() => setIsPasswordSecure(!isPasswordSecure)}>
-            <MaterialDesignIcons name='eye-outline' style={{ fontSize: 20 }} />
-          </Pressable>
-        </View>
-        <BetterButton title={isSignup ? 'Signup' : 'Login'} style={{ button: { backgroundColor: accountData.theme.Primary }, text: { color: accountData.theme.White, fontSize: 20 } }} onPress={isSignup ? handleSignup : handleLogin} />
-        <BetterButton title="Don't have an account? Sign up" style={{ button: {}, text: { color: accountData.theme.Primary, fontSize: 18 } }} onPress={() => { setIsSignup(!isSignup); }} />
-        <BetterText style={{ textAlign: 'center', fontSize: 15, fontWeight: '200', marginBottom: 8 }}>
-          or continue with
-        </BetterText>
-        <View style={{ flexDirection: 'row', width: '100%' }}>
-          <BetterButton title='Google' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '33%' }, text: { color: "#888" } }} />
-          <BetterButton title='Microsoft' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '34%' }, text: { color: "#888" } }} />
-          <BetterButton title='Apple' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '33%' }, text: { color: "#888" } }} />
-        </View>
+            ) : undefined}
+            <InputBox label='Email:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} onChangeText={setForm('email')} keyboardType='email-address' autoCapitalize='none' />
+            <View style={{ flexDirection: 'row' }}>
+              <InputBox label='Password:' style={{ view: styles.inputBoxView, label: styles.inputBoxLabel, input: styles.inputBoxInput }} secure={isPasswordSecure} onChangeText={setForm('password')} autoCapitalize='none' />
+              <Pressable style={{ alignSelf: 'center' }} onPress={() => setIsPasswordSecure(!isPasswordSecure)}>
+                <MaterialDesignIcons name='eye-outline' style={{ fontSize: 20 }} />
+              </Pressable>
+            </View>
+            <BetterButton title={isSignup ? 'Signup' : 'Login'} style={{ button: { backgroundColor: accountData.theme.Primary }, text: { color: accountData.theme.White, fontSize: 20 } }} onPress={isSignup ? handleSignup : handleLogin} />
+            <BetterButton title="Don't have an account? Sign up" style={{ button: {}, text: { color: accountData.theme.Primary, fontSize: 18 } }} onPress={() => { setIsSignup(!isSignup); }} />
+            <BetterText style={{ textAlign: 'center', fontSize: 15, fontWeight: '200', marginBottom: 8 }}>
+              or continue with
+            </BetterText>
+            <View style={{ flexDirection: 'row', width: '100%' }}>
+              <BetterButton title='Google' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '33%' }, text: { color: "#888" } }} />
+              <BetterButton title='Microsoft' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '34%' }, text: { color: "#888" } }} />
+              <BetterButton title='Apple' style={{ button: { borderWidth: 1, borderColor: "#CCC", width: '33%' }, text: { color: "#888" } }} />
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </View>
     </SafeAreaView>
   );
