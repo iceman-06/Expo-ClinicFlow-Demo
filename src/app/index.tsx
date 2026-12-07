@@ -37,7 +37,7 @@ export default function LoginScreen() {
 	const [form, setForm] = useObjectState({
 		name: '',
 		dob: '',
-		addr: '',
+		address: '',
 		phone: '',
 		email: '',
 		password: '',
@@ -46,7 +46,7 @@ export default function LoginScreen() {
 	const [validity, setValidity] = useObjectState({
 		name: 1,
 		dob: 1,
-		addr: 1,
+		address: 1,
 		phone: 1,
 		email: 1,
 		password: 1,
@@ -60,22 +60,12 @@ export default function LoginScreen() {
 	const updateAccountData = useAccoutStore((state) => state.updateData);
 
 	const handleLogin = () => {
-		setValidity('email')(validateEmail(form.email));
-		setValidity('password')(validatePassword(form.password));
-
 		if (validity.email === 0 && validity.password === 0) {
 			router.push('/patient/home');
 		}
 	};
 
 	const handleSignup = () => {
-		setValidity('email')(validateEmail(form.email));
-		setValidity('password')(validatePassword(form.password));
-		setValidity('name')(validateName(form.name));
-		setValidity('phone')(validatePhone(form.phone));
-		setValidity('dob')(validateDOB(form.dob));
-		setValidity('addr')(validateAddress(form.addr));
-
 		let dobArr = form.dob.split('-');
 		let phoneSegments = form.phone.split('-');
 
@@ -91,7 +81,7 @@ export default function LoginScreen() {
 						month: Number(dobArr[1]),
 						year: Number(dobArr[2]),
 					},
-			address: isStaff ? accountData.address : form.addr,
+			address: isStaff ? accountData.address : form.address,
 			phone: {
 				calling: '1',
 				area: phoneSegments[0],
@@ -108,7 +98,7 @@ export default function LoginScreen() {
 			validity.password === 0 &&
 			validity.name === 0 &&
 			validity.phone === 0 &&
-			((validity.addr === 0 && validity.dob === 0) || !isStaff)
+			((validity.address === 0 && validity.dob === 0) || !isStaff)
 		) {
 			router.push('/patient/home');
 		}
@@ -157,7 +147,10 @@ export default function LoginScreen() {
 										input: styles.inputBoxInput,
 									}}
 									placeholder='John Smith'
-									onChangeText={setForm('name')}
+									onChangeText={(text) => {
+										setForm('name')(text);
+										setValidity('name')(validateName(text));
+									}}
 									val={form.name}
 									autoCapitalize='words'
 								/>
@@ -171,7 +164,10 @@ export default function LoginScreen() {
 												input: styles.inputBoxInput,
 											}}
 											placeholder='21-9-1992'
-											onChangeText={setForm('dob')}
+											onChangeText={(text) => {
+												setForm('dob')(text);
+												setValidity('dob')(validateDOB(text));
+											}}
 											val={form.dob}
 										/>
 										<InputBox
@@ -182,8 +178,11 @@ export default function LoginScreen() {
 												input: styles.inputBoxInput,
 											}}
 											placeholder='K1P1J1'
-											onChangeText={setForm('addr')}
-											val={form.addr}
+											onChangeText={(text) => {
+												setForm('address')(text);
+												setValidity('address')(validateAddress(text));
+											}}
+											val={form.address}
 										/>
 									</View>
 								)}
@@ -195,7 +194,10 @@ export default function LoginScreen() {
 										input: styles.inputBoxInput,
 									}}
 									placeholder='519-678-1234'
-									onChangeText={setForm('phone')}
+									onChangeText={(text) => {
+										setForm('phone')(text);
+										setValidity('phone')(validatePhone(text));
+									}}
 									val={form.phone}
 									keyboardType='phone-pad'
 								/>
@@ -208,7 +210,10 @@ export default function LoginScreen() {
 								label: styles.inputBoxLabel,
 								input: styles.inputBoxInput,
 							}}
-							onChangeText={setForm('email')}
+							onChangeText={(text) => {
+								setForm('email')(text);
+								setValidity('email')(validateEmail(text));
+							}}
 							keyboardType='email-address'
 							autoCapitalize='none'
 						/>
@@ -221,7 +226,10 @@ export default function LoginScreen() {
 									input: styles.inputBoxInput,
 								}}
 								secure={isPasswordSecure}
-								onChangeText={setForm('password')}
+								onChangeText={(text) => {
+									setForm('password')(text);
+									setValidity('password')(validatePassword(text));
+								}}
 								autoCapitalize='none'
 							/>
 							<Pressable
@@ -295,9 +303,9 @@ export default function LoginScreen() {
 								{DOBProblematicScenarios[validity.dob]}
 							</BetterText>
 						)}
-						{validity.addr === 0 || isStaff || !isSignup ? undefined : (
+						{validity.address === 0 || isStaff || !isSignup ? undefined : (
 							<BetterText style={styles.formWarning}>
-								{AddressProblematicScenarios[validity.addr]}
+								{AddressProblematicScenarios[validity.address]}
 							</BetterText>
 						)}
 						{validity.phone === 0 || !isSignup ? undefined : (

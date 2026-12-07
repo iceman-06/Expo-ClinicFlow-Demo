@@ -2,8 +2,8 @@ import { getMonthLength } from '@/utils/date';
 
 export enum NameProblematicScenarios {
 	'Name is blank' = 1,
-	'Name is too short' = 2,
-	'Name contains invalid characters' = 3,
+	'Name contains invalid characters' = 2,
+	'Name is too short' = 3,
 }
 
 export enum DOBProblematicScenarios {
@@ -41,7 +41,7 @@ export enum PasswordProblematicScenarios {
 }
 
 export function validateName(name: string) {
-	const filterRegex = /^[\\p{L}\\p{M}'’.\- ]+$/;
+	const filterRegex = /^[\p{L}\p{M}'’.\- ]+$/u;
 
 	if (name === '') {
 		return 1;
