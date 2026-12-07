@@ -55,7 +55,6 @@ export default function LoginScreen() {
 	const [isSignup, setIsSignup] = useState(false);
 	const [isStaff, setIsStaff] = useState(false);
 	const [isPasswordSecure, setIsPasswordSecure] = useState(true);
-
 	const accountData = useAccoutStore((state) => state.data);
 	const updateAccountData = useAccoutStore((state) => state.updateData);
 
