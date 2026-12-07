@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 export function useObjectState<T>(initialValue: T) {
-  const [state, setState] = useState<T>(initialValue);
+	const [state, setState] = useState<T>(initialValue);
 
-  return [state, (field: string) => (text: string) => {
-    setState((prev) => ({
-      ...prev,
-      [field]: text,
-    }));
-  }] as const;
+	return [
+		state,
+		(field: string) => (value: any) => {
+			setState((prev) => ({
+				...prev,
+				[field]: value,
+			}));
+		},
+	] as const;
 }
