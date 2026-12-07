@@ -13,7 +13,7 @@ export function Popup({ children, visible }: PopupProps) {
   return (
     <Modal transparent={true} animationType='fade' visible={visible}>
       <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.35)', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }}>
-        <View style={{ backgroundColor: accountData.theme.White, width: '50%', padding: 24, borderRadius: 16 }}>
+        <View style={{ backgroundColor: accountData.theme.White, width: '75%', maxWidth: 512, padding: 24, borderRadius: 16 }}>
           {children}
         </View>
       </View>
